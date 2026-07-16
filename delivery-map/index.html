@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery Map — Orders Selected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" aria-hidden="true">
+    <header class="app-menubar">
+      <span class="app-brand">EBMS</span>
+      <nav>
+        <span>File</span>
+        <span>Edit</span>
+        <span>Sales</span>
+        <span>Inventory</span>
+        <span>Reports</span>
+        <span>Tools</span>
+        <span>Help</span>
+      </nav>
+    </header>
+    <div class="app-toolbar">
+      <span class="toolbar-label">Batch Processing</span>
+      <button type="button" class="toolbar-btn">Process</button>
+      <button type="button" class="toolbar-btn active">Delivery Map</button>
+      <button type="button" class="toolbar-btn">Print</button>
+    </div>
+    <main class="app-workspace">
+      <p class="workspace-hint">Selected sales orders ready for delivery planning</p>
+    </main>
+  </div>
+
+  <div class="dialog-backdrop" role="presentation">
+    <div
+      class="dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dialog-title"
+    >
+      <header class="dialog-titlebar">
+        <div class="dialog-title-group">
+          <span class="dialog-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1.5C5.5 1.5 3.5 3.5 3.5 6c0 3.5 4.5 8 4.5 8s4.5-4.5 4.5-8c0-2.5-2-4.5-4.5-4.5Z" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="8" cy="6" r="1.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <h1 id="dialog-title">Delivery Map — Orders Selected</h1>
+        </div>
+        <div class="window-controls">
+          <button type="button" class="win-btn" aria-label="Minimize" tabindex="-1">─</button>
+          <button type="button" class="win-btn" aria-label="Maximize" tabindex="-1">□</button>
+          <button type="button" class="win-btn win-close" aria-label="Close dialog" id="btn-close-dialog">✕</button>
+        </div>
+      </header>
+
+      <div class="dialog-body">
+        <!-- Left panel: 35% -->
+        <aside class="left-panel">
+          <section class="order-list-section">
+            <div class="section-header">
+              <h2>Order List</h2>
+              <span class="section-meta"><span id="selected-count">1</span> of 4 selected</span>
+            </div>
+            <div class="table-wrap">
+              <table class="order-table" id="order-table">
+                <thead>
+                  <tr>
+                    <th scope="col">SO #</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col" class="num">Weight</th>
+                    <th scope="col" class="num">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="order-row" data-order="10412" tabindex="0">
+                    <td class="mono">10412</td>
+                    <td>Miller Farms</td>
+                    <td class="num">1.8k lb</td>
+                    <td class="num">$4,090</td>
+                  </tr>
+                  <tr class="order-row selected" data-order="10415" tabindex="0">
+                    <td class="mono">10415</td>
+                    <td>Jones Landscaping</td>
+                    <td class="num">6.2k lb</td>
+                    <td class="num">$4,250</td>
+                  </tr>
+                  <tr class="order-row" data-order="10418" tabindex="0">
+                    <td class="mono">10418</td>
+                    <td>Man Construction</td>
+                    <td class="num">320 lb</td>
+                    <td class="num">$50</td>
+                  </tr>
+                  <tr class="order-row has-warning" data-order="10421" tabindex="0">
+                    <td class="mono">10421</td>
+                    <td>
+                      <span class="customer-cell">
+                        Kind Bros
+                        <span
+                          class="warning-icon"
+                          role="img"
+                          aria-label="Address could not be located on the map."
+                          title="Address could not be located on the map."
+                        >
+                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                            <path d="M7 1.2 13 12.5H1L7 1.2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                            <path d="M7 5.5v3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                            <circle cx="7" cy="10.4" r="0.7" fill="currentColor"/>
+                          </svg>
+                          <span class="tooltip">Address could not be located on the map.</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td class="num">6,200 lb</td>
+                    <td class="num">$12,900</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="order-detail-section" id="detail-panel">
+            <div class="section-header">
+              <h2>Order Detail</h2>
+              <button type="button" class="detail-close" id="btn-close-detail" aria-label="Close order detail">✕</button>
+            </div>
+
+            <div class="detail-fields" id="detail-fields">
+              <!-- populated by script -->
+            </div>
+
+            <div class="line-items-wrap">
+              <table class="line-table" id="line-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Inventory ID</th>
+                    <th scope="col">Description</th>
+                    <th scope="col" class="num">Qty</th>
+                    <th scope="col">Unit</th>
+                    <th scope="col" class="num">Extended Amount</th>
+                    <th scope="col" class="num">Line Weight</th>
+                  </tr>
+                </thead>
+                <tbody id="line-tbody">
+                  <!-- populated by script -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Right panel: 65% -->
+        <section class="map-panel" aria-label="Delivery map">
+          <div class="map-chrome">
+            <div class="map-search">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <circle cx="6" cy="6" r="4.2" stroke="currentColor" stroke-width="1.3"/>
+                <path d="m9.2 9.2 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+              <span>Search map area…</span>
+            </div>
+            <div class="map-controls">
+              <button type="button" class="map-ctrl" aria-label="Zoom in">+</button>
+              <button type="button" class="map-ctrl" aria-label="Zoom out">−</button>
+            </div>
+          </div>
+
+          <div class="map-canvas" id="map-canvas">
+            <div class="map-grid" aria-hidden="true"></div>
+            <div class="map-roads" aria-hidden="true"></div>
+            <div class="map-water" aria-hidden="true"></div>
+            <div class="map-parks" aria-hidden="true"></div>
+
+            <!-- Pins rendered by script / static markup -->
+            <div class="map-pins" id="map-pins"></div>
+
+            <div class="map-attribution" aria-hidden="true">Map data © placeholder · Google Maps style</div>
+          </div>
+
+          <footer class="map-legend">
+            <span class="legend-item"><span class="legend-pin selected"></span> Selected stop</span>
+            <span class="legend-item"><span class="legend-pin"></span> Order location</span>
+            <span class="legend-item"><span class="legend-badge">2</span> Multiple orders</span>
+            <span class="legend-item"><span class="legend-warn">!</span> Unmapped address</span>
+          </footer>
+        </section>
+      </div>
+
+      <footer class="dialog-footer">
+        <div class="footer-hint">Click a pin or list row to inspect an order and plan truck routing.</div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary">Assign Truck…</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
